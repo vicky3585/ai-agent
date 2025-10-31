@@ -1,0 +1,43 @@
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai_agent_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_PATH=/app/data/agent.db
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/logs:/app/logs
+      - agent_files:/tmp/agent_files
+      - agent_sandbox:/tmp/agent_sandbox
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai_agent_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+volumes:
+  agent_files:
+  agent_sandbox:
+
+networks:
+  ai_agent_network:
+    driver: bridge
