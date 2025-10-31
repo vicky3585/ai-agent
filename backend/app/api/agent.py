@@ -39,6 +39,14 @@ class AIAgent:
         """
         openai_messages = []
         
+        # Prepend system prompt at the beginning if not already present
+        has_system_message = any(msg.role == "system" for msg in messages)
+        if not has_system_message:
+            openai_messages.append({
+                "role": "system",
+                "content": settings.SYSTEM_PROMPT
+            })
+        
         for msg in messages:
             message_dict = {
                 "role": msg.role,
