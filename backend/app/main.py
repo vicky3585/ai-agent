@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from app.core.config import settings
 from app.core.logger import setup_logging
 from app.api import chat_router, conversations_router, runs_router, files_router
+from app.api.approvals import router as approvals_router
 from app.agent.workspace import WorkspaceManager
 
 # Setup logging
@@ -58,6 +59,7 @@ app.include_router(chat_router)
 app.include_router(conversations_router)
 app.include_router(runs_router)
 app.include_router(files_router)
+app.include_router(approvals_router)
 
 
 @app.get("/")

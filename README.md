@@ -5,16 +5,27 @@ A complete, production-ready autonomous AI coding assistant with a modern chat i
 
 ## 🌟 Features
 
-### Core Capabilities
+### Core Capabilities (Phase 1)
 - **🤖 Intelligent Chat Interface**: Clean, modern UI for FVS-Agent similar to ChatGPT/DeepAgent
 - **🔧 Tool Calling System**: Extensible plugin architecture for adding custom tools
 - **💾 Conversation Management**: SQLite database for persistent chat history
 - **⚡ Real-time Responses**: Fast and responsive autonomous coding assistance
+- **📋 Plan → Edit → Run → Test Cycle**: Autonomous coding workflow in sandboxed environment
+
+### Phase 2: Git Integration & Approval Workflows ⭐ NEW
+- **🔀 Git Operations**: Complete Git integration (init, clone, branch, commit, push, PR)
+- **✅ Approval Gate System**: Safety mechanism for critical operations
+- **🎛️ Approvals Panel UI**: Real-time approval requests with approve/reject actions
+- **🔒 Risk Management**: Color-coded risk levels (low/medium/high)
+- **🚀 Version Control Workflow**: Automatic feature branches, commits, and PR creation
+- **📝 Operation Transparency**: Detailed context for every approval request
 
 ### Built-in Tools
 1. **File System Operations**: Read, write, list, and manage files in a sandboxed environment
 2. **Python Code Execution**: Execute Python code safely with timeout protection
 3. **Web Search**: Search the web using DuckDuckGo API
+4. **Git Operations** ⭐: Clone, branch, commit, push, and create PRs programmatically
+5. **Approval Gate** ⭐: Request user approval for critical operations
 
 ### Technical Features
 - RESTful API with FastAPI
@@ -396,6 +407,32 @@ npm test
 **Deployment:**
 - Docker & Docker Compose
 - Nginx - Frontend web server
+
+## 📚 Phase 2 Documentation
+
+Comprehensive guides for Git integration and approval workflows:
+
+- **[PHASE2_QUICKSTART.md](PHASE2_QUICKSTART.md)** - Get started in 5 minutes
+- **[PHASE2_DOCUMENTATION.md](PHASE2_DOCUMENTATION.md)** - Complete reference guide
+- **[PHASE2_EXAMPLES.md](PHASE2_EXAMPLES.md)** - Detailed workflow examples
+- **[PHASE2_SUMMARY.md](PHASE2_SUMMARY.md)** - Implementation summary
+
+### Quick Examples
+
+**Git Workflow**:
+```
+"Create a hello.js file, commit it to a feature branch, and create a PR"
+```
+
+**With Approval Gate**:
+```
+"Deploy to production (request approval first)"
+```
+
+**Run Tests**:
+```bash
+python test_phase2.py
+```
 
 ## 🤝 Contributing
 

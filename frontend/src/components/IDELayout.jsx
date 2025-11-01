@@ -7,6 +7,7 @@ import PromptPane from './PromptPane'
 import FileTreePane from './FileTreePane'
 import LogsPane from './LogsPane'
 import ControlToolbar from './ControlToolbar'
+import ApprovalsPanel from './ApprovalsPanel'
 import '../styles/IDELayout.css'
 
 function IDELayout() {
@@ -175,13 +176,21 @@ function IDELayout() {
           
           <PanelResizeHandle className="resize-handle" />
           
-          {/* Right Pane - Logs */}
+          {/* Right Pane - Approvals + Logs */}
           <Panel defaultSize={30} minSize={25}>
-            <LogsPane
-              logs={logs}
-              runStatus={runStatus}
-              onClearLogs={() => setLogs([])}
-            />
+            <div className="right-pane-container">
+              <ApprovalsPanel 
+                runId={currentRun?.id} 
+                onApprovalChange={(id, approved) => {
+                  console.log(`Approval ${id} ${approved ? 'approved' : 'rejected'}`)
+                }}
+              />
+              <LogsPane
+                logs={logs}
+                runStatus={runStatus}
+                onClearLogs={() => setLogs([])}
+              />
+            </div>
           </Panel>
         </PanelGroup>
       </div>

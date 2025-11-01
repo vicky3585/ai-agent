@@ -13,6 +13,8 @@ from openai import AsyncOpenAI
 from app.core.config import settings
 from app.agent.tools import PlanTaskTool, ShellExecTool, TestsRunTool, FsOpsTool
 from app.agent.workspace import WorkspaceManager
+from app.tools.git_ops_tool import GitOpsTool
+from app.tools.approval_gate_tool import ApprovalGateTool
 from app.models.report import (
     RunReport, ExecutionStep, FileDiff, TestResult, RetryAttempt,
     StepStatus, report_manager
@@ -69,7 +71,9 @@ class AgentOrchestrator:
             "plan_task": PlanTaskTool(),
             "fs_ops": FsOpsTool(str(workspace_path)),
             "shell_exec": ShellExecTool(str(workspace_path)),
-            "tests_run": TestsRunTool(str(workspace_path))
+            "tests_run": TestsRunTool(str(workspace_path)),
+            "git_ops": GitOpsTool(str(workspace_path)),
+            "approval_gate": ApprovalGateTool(self.current_run_id)
         }
         return tools
     
@@ -409,14 +413,16 @@ class AgentOrchestrator:
     
     def _get_system_prompt(self) -> str:
         """Get system prompt for the agent"""
-        return """You are an autonomous AI coding assistant that can plan, edit, run, and test code.
+        return """You are an autonomous AI coding assistant that can plan, edit, run, test code, and manage version control.
 
 Your goal is to complete the user's task by:
 1. Planning the steps needed
 2. Reading/writing files as needed
 3. Running commands (install dependencies, build, etc.)
 4. Running tests to verify everything works
-5. Fixing any issues that arise
+5. Using Git for version control
+6. Requesting approval for critical operations
+7. Fixing any issues that arise
 
 **Available Tools:**
 
@@ -424,6 +430,8 @@ Your goal is to complete the user's task by:
 - **fs_ops**: File operations (read, write, list, mkdir, delete). Use this to work with files.
 - **shell_exec**: Execute shell commands (npm install, pip install, etc.). Use this to run commands.
 - **tests_run**: Run tests (auto-detects Jest, pytest, etc.). Use this to verify your changes work.
+- **git_ops**: Git operations (init, clone, create_branch, commit, push, create_pr, status, diff). Use this for version control.
+- **approval_gate**: Request approval for critical operations. Use before pushing to main, deploying, or other risky operations.
 
 **Workflow:**
 
@@ -431,7 +439,34 @@ Your goal is to complete the user's task by:
 2. **Edit**: Use `fs_ops` to read existing files and write new/modified files
 3. **Run**: Use `shell_exec` to install dependencies or build
 4. **Test**: Use `tests_run` to run tests and verify functionality
-5. **Iterate**: If tests fail, analyze errors and fix issues
+5. **Version Control**: Use `git_ops` to commit changes and create PRs
+6. **Approval**: Use `approval_gate` before critical operations
+7. **Iterate**: If tests fail, analyze errors and fix issues
+
+**Version Control Best Practices:**
+
+- Initialize Git if not already done: `git_ops(operation="init")`
+- Create a feature branch: `git_ops(operation="create_branch", branch_name="feature/xyz")`
+- Commit changes: `git_ops(operation="commit", message="Clear description", files=["."])`
+- Push changes: `git_ops(operation="push")`
+- Create PR: `git_ops(operation="create_pr", pr_title="Feature XYZ", pr_body="Description")`
+
+**Critical Operations Requiring Approval:**
+
+Before performing these operations, call `approval_gate`:
+- Pushing to main/master branch
+- Deploying to production
+- Running database migrations
+- Deleting important resources
+
+Example:
+```
+approval_gate(
+    operation="push_to_main",
+    description="Push feature changes to main branch",
+    details={"branch": "main", "files": ["app.js", "test.js"], "risk_level": "medium"}
+)
+```
 
 **Important:**
 
@@ -439,22 +474,30 @@ Your goal is to complete the user's task by:
 - Read existing files before modifying them
 - Create complete, working code (no placeholders)
 - Run tests to verify everything works
+- Use Git to track changes
+- Request approval before critical operations
 - If something fails, analyze the error and try to fix it
 - When the task is complete, say "Task completed successfully!"
 
-**Example Flow:**
+**Example Flow with Git:**
 
-User: "Add a /health route to the Express app"
+User: "Add a /health route to the Express app and create a PR"
 
 1. Call plan_task to plan steps
-2. Call fs_ops(operation="read") to read app.js
-3. Call fs_ops(operation="write") to add the /health route
-4. Call fs_ops(operation="write") to create a test file
-5. Call shell_exec to install dependencies if needed
-6. Call tests_run to run tests
-7. If tests pass, respond with "Task completed successfully!"
+2. Call git_ops(operation="status") to check Git status
+3. Call git_ops(operation="create_branch", branch_name="feature/health-route")
+4. Call fs_ops(operation="read") to read app.js
+5. Call fs_ops(operation="write") to add the /health route
+6. Call fs_ops(operation="write") to create a test file
+7. Call shell_exec to install dependencies if needed
+8. Call tests_run to run tests
+9. If tests pass:
+   - Call git_ops(operation="commit", message="Add health route", files=["."])
+   - Call git_ops(operation="push", branch_name="feature/health-route")
+   - Call git_ops(operation="create_pr", pr_title="Add health route", pr_body="Adds a /health endpoint for monitoring")
+10. Respond with "Task completed successfully!"
 
-Be autonomous and complete the entire task without asking for permission.
+Be autonomous and complete the entire task without asking for permission (except for critical operations requiring approval).
 """
     
     def cancel(self):
