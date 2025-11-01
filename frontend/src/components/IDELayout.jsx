@@ -10,6 +10,8 @@ import ControlToolbar from './ControlToolbar'
 import ApprovalsPanel from './ApprovalsPanel'
 import DeploymentPanel from './DeploymentPanel'
 import RunReportsPanel from './RunReportsPanel'
+import AnalyticsPanel from './AnalyticsPanel'
+import TemplateSelectionModal from './TemplateSelectionModal'
 import '../styles/IDELayout.css'
 
 function IDELayout() {
@@ -19,8 +21,9 @@ function IDELayout() {
   const [fileContent, setFileContent] = useState('')
   const [logs, setLogs] = useState([])
   const [eventSource, setEventSource] = useState(null)
-  const [rightPaneTab, setRightPaneTab] = useState('logs') // logs, approvals, deployment, reports
+  const [rightPaneTab, setRightPaneTab] = useState('logs') // logs, approvals, deployment, reports, analytics
   const [workspacePath, setWorkspacePath] = useState('/tmp/agent_workspace')
+  const [showTemplateModal, setShowTemplateModal] = useState(false)
 
   // Cleanup event source on unmount
   useEffect(() => {
@@ -153,6 +156,7 @@ function IDELayout() {
         onStartRun={handleStartRun}
         onStopRun={handleStopRun}
         onApprove={handleApprove}
+        onOpenTemplates={() => setShowTemplateModal(true)}
       />
       
       <div className="ide-content">
@@ -208,6 +212,12 @@ function IDELayout() {
                 >
                   📊 Reports
                 </button>
+                <button
+                  className={rightPaneTab === 'analytics' ? 'tab-active' : ''}
+                  onClick={() => setRightPaneTab('analytics')}
+                >
+                  📈 Analytics
+                </button>
               </div>
               <div className="right-pane-content">
                 {rightPaneTab === 'logs' && (
@@ -236,11 +246,25 @@ function IDELayout() {
                     runId={currentRun?.id}
                   />
                 )}
+                {rightPaneTab === 'analytics' && (
+                  <AnalyticsPanel />
+                )}
               </div>
             </div>
           </Panel>
         </PanelGroup>
       </div>
+      
+      {/* Template Selection Modal */}
+      <TemplateSelectionModal
+        isOpen={showTemplateModal}
+        onClose={() => setShowTemplateModal(false)}
+        onSuccess={(result) => {
+          console.log('Template generated:', result);
+          setShowTemplateModal(false);
+          // Optionally refresh file tree or show success message
+        }}
+      />
     </div>
   )
 }

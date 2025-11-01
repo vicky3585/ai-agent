@@ -7,6 +7,7 @@ from .filesystem_tool import FileSystemTool
 from .code_execution_tool import CodeExecutionTool
 from .web_search_tool import WebSearchTool
 from .git_ops_tool import GitOpsTool
+from .template_generator_tool import TemplateGeneratorTool
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +26,7 @@ class ToolRegistry:
         self.register_tool(CodeExecutionTool())
         self.register_tool(WebSearchTool())
         self.register_tool(GitOpsTool())
+        self.register_tool(TemplateGeneratorTool())
         logger.info("Default tools registered")
     
     def register_tool(self, tool: BaseTool):

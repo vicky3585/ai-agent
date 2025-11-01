@@ -12,6 +12,8 @@ from app.api.ci import router as ci_router
 from app.api.preview import router as preview_router
 from app.api.phase5_deployment import router as phase5_deployment_router
 from app.api.phase5_reports import router as phase5_reports_router
+from app.api.templates import router as templates_router
+from app.api.analytics import router as analytics_router
 from app.agent.workspace import WorkspaceManager
 
 # Setup logging
@@ -70,6 +72,10 @@ app.include_router(preview_router)
 # Phase 5 routers
 app.include_router(phase5_deployment_router)
 app.include_router(phase5_reports_router)
+
+# Phase 6 routers
+app.include_router(templates_router)
+app.include_router(analytics_router)
 
 
 @app.get("/")

@@ -23,6 +23,7 @@ from app.models.report import (
     StepStatus, report_manager
 )
 from app.tools.base import ToolResult
+from app.analytics import analytics_tracker
 
 logger = logging.getLogger(__name__)
 
@@ -174,6 +175,9 @@ class AgentOrchestrator:
         
         # Save report
         report_manager.update_report(run_id, self.current_report)
+        
+        # Track analytics
+        await self._track_analytics()
         
         return self.current_report
     
@@ -542,6 +546,57 @@ User: "Add a /health route to the Express app and create a PR"
 
 Be autonomous and complete the entire task without asking for permission (except for critical operations requiring approval).
 """
+    
+    async def _track_analytics(self):
+        """Track analytics for the current run"""
+        if not self.current_report:
+            return
+        
+        try:
+            # Calculate metrics
+            status = "success" if self.current_report.status == "success" else "failure"
+            build_time = self.current_report.duration_seconds
+            
+            # Calculate test pass rate
+            test_pass_rate = None
+            if self.current_report.test_results:
+                total_tests = self.current_report.test_results.total
+                if total_tests > 0:
+                    test_pass_rate = (self.current_report.test_results.passed / total_tests) * 100
+            
+            # Count token usage (estimate from steps)
+            token_usage = 0
+            avg_latency = None
+            latencies = []
+            for step in self.current_report.steps:
+                # Estimate ~500 tokens per step (rough estimate)
+                token_usage += 500
+                if step.duration_seconds:
+                    latencies.append(step.duration_seconds * 1000)  # Convert to ms
+            
+            if latencies:
+                avg_latency = sum(latencies) / len(latencies)
+            
+            # Track analytics
+            analytics_tracker.track_run(
+                run_id=self.current_report.run_id,
+                status=status,
+                build_time=build_time,
+                test_pass_rate=test_pass_rate,
+                retry_count=self.current_report.retry_attempts,
+                token_usage=token_usage,
+                avg_latency=avg_latency,
+                steps_completed=len(self.current_report.steps),
+                metadata={
+                    "model": self.current_report.model_used,
+                    "workspace": str(self.current_report.workspace_path)
+                }
+            )
+            
+            logger.info(f"✅ Analytics tracked for run: {self.current_report.run_id}")
+        
+        except Exception as e:
+            logger.warning(f"Failed to track analytics: {e}")
     
     def cancel(self):
         """Cancel current execution"""
