@@ -1,0 +1,46 @@
+
+{
+  "version": "1.0",
+  "checks": [
+    {
+      "name": "ESLint",
+      "check_type": "lint",
+      "command": "npm run lint || npx eslint . --ext .js,.jsx,.ts,.tsx",
+      "working_dir": ".",
+      "timeout": 300,
+      "required": true,
+      "enabled": true,
+      "env_vars": null
+    },
+    {
+      "name": "Build",
+      "check_type": "build",
+      "command": "npm run build",
+      "working_dir": ".",
+      "timeout": 600,
+      "required": true,
+      "enabled": true,
+      "env_vars": null
+    },
+    {
+      "name": "Tests",
+      "check_type": "test",
+      "command": "npm test",
+      "working_dir": ".",
+      "timeout": 300,
+      "required": true,
+      "enabled": true,
+      "env_vars": null
+    },
+    {
+      "name": "Type Check",
+      "check_type": "lint",
+      "command": "npm run type-check || tsc --noEmit",
+      "working_dir": ".",
+      "timeout": 120,
+      "required": false,
+      "enabled": true,
+      "env_vars": null
+    }
+  ]
+}

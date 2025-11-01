@@ -15,6 +15,9 @@ from app.agent.tools import PlanTaskTool, ShellExecTool, TestsRunTool, FsOpsTool
 from app.agent.workspace import WorkspaceManager
 from app.tools.git_ops_tool import GitOpsTool
 from app.tools.approval_gate_tool import ApprovalGateTool
+from app.tools.ci_tool import CITool
+from app.tools.preview_tool import PreviewTool
+from app.preview import PreviewManager
 from app.models.report import (
     RunReport, ExecutionStep, FileDiff, TestResult, RetryAttempt,
     StepStatus, report_manager
@@ -31,7 +34,8 @@ class AgentOrchestrator:
         self,
         workspace_manager: WorkspaceManager,
         max_iterations: int = 30,
-        max_retries: int = 3
+        max_retries: int = 3,
+        preview_manager: Optional[PreviewManager] = None
     ):
         """
         Initialize agent orchestrator
@@ -40,10 +44,14 @@ class AgentOrchestrator:
             workspace_manager: Workspace manager instance
             max_iterations: Maximum number of agent iterations
             max_retries: Maximum retry attempts for failures
+            preview_manager: Optional preview manager (created if not provided)
         """
         self.workspace_manager = workspace_manager
         self.max_iterations = max_iterations
         self.max_retries = max_retries
+        
+        # Initialize preview manager
+        self.preview_manager = preview_manager or PreviewManager()
         
         # Initialize OpenAI client
         if not settings.OPENAI_API_KEY:
@@ -73,7 +81,9 @@ class AgentOrchestrator:
             "shell_exec": ShellExecTool(str(workspace_path)),
             "tests_run": TestsRunTool(str(workspace_path)),
             "git_ops": GitOpsTool(str(workspace_path)),
-            "approval_gate": ApprovalGateTool(self.current_run_id)
+            "approval_gate": ApprovalGateTool(self.current_run_id),
+            "ci_check": CITool(str(workspace_path)),
+            "preview": PreviewTool(str(workspace_path), self.preview_manager)
         }
         return tools
     
@@ -432,6 +442,8 @@ Your goal is to complete the user's task by:
 - **tests_run**: Run tests (auto-detects Jest, pytest, etc.). Use this to verify your changes work.
 - **git_ops**: Git operations (init, clone, create_branch, commit, push, create_pr, status, diff). Use this for version control.
 - **approval_gate**: Request approval for critical operations. Use before pushing to main, deploying, or other risky operations.
+- **ci_check**: Run CI checks (lint, build, test) before deployment. Use to verify code quality.
+- **preview**: Start, stop, and manage preview instances to test the application live.
 
 **Workflow:**
 
@@ -439,9 +451,11 @@ Your goal is to complete the user's task by:
 2. **Edit**: Use `fs_ops` to read existing files and write new/modified files
 3. **Run**: Use `shell_exec` to install dependencies or build
 4. **Test**: Use `tests_run` to run tests and verify functionality
-5. **Version Control**: Use `git_ops` to commit changes and create PRs
-6. **Approval**: Use `approval_gate` before critical operations
-7. **Iterate**: If tests fail, analyze errors and fix issues
+5. **CI Checks**: Use `ci_check` to run lint, build, and tests as a final validation
+6. **Preview**: Use `preview` to start a live preview of the application
+7. **Version Control**: Use `git_ops` to commit changes and create PRs
+8. **Approval**: Use `approval_gate` before critical operations
+9. **Iterate**: If tests/CI fail, analyze errors and fix issues
 
 **Version Control Best Practices:**
 
@@ -468,12 +482,41 @@ approval_gate(
 )
 ```
 
+**CI and Preview Usage:**
+
+Run CI checks after code changes:
+```
+ci_check(operation="run_all", run_id="current_run_id")
+```
+
+Check if deployment is allowed:
+```
+ci_check(operation="check_deploy_gate", run_id="current_run_id")
+```
+
+Start a preview to test the app:
+```
+preview(operation="start", run_id="current_run_id")
+```
+
+Get preview status and URL:
+```
+preview(operation="status", run_id="current_run_id")
+```
+
+View preview logs:
+```
+preview(operation="logs", run_id="current_run_id", tail=50)
+```
+
 **Important:**
 
 - Always start by planning the task
 - Read existing files before modifying them
 - Create complete, working code (no placeholders)
 - Run tests to verify everything works
+- Run CI checks before deploying (lint, build, test)
+- Use preview to test the application live
 - Use Git to track changes
 - Request approval before critical operations
 - If something fails, analyze the error and try to fix it
