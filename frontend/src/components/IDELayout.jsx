@@ -8,6 +8,8 @@ import FileTreePane from './FileTreePane'
 import LogsPane from './LogsPane'
 import ControlToolbar from './ControlToolbar'
 import ApprovalsPanel from './ApprovalsPanel'
+import DeploymentPanel from './DeploymentPanel'
+import RunReportsPanel from './RunReportsPanel'
 import '../styles/IDELayout.css'
 
 function IDELayout() {
@@ -17,6 +19,8 @@ function IDELayout() {
   const [fileContent, setFileContent] = useState('')
   const [logs, setLogs] = useState([])
   const [eventSource, setEventSource] = useState(null)
+  const [rightPaneTab, setRightPaneTab] = useState('logs') // logs, approvals, deployment, reports
+  const [workspacePath, setWorkspacePath] = useState('/tmp/agent_workspace')
 
   // Cleanup event source on unmount
   useEffect(() => {
@@ -176,20 +180,63 @@ function IDELayout() {
           
           <PanelResizeHandle className="resize-handle" />
           
-          {/* Right Pane - Approvals + Logs */}
+          {/* Right Pane - Tabbed Interface */}
           <Panel defaultSize={30} minSize={25}>
             <div className="right-pane-container">
-              <ApprovalsPanel 
-                runId={currentRun?.id} 
-                onApprovalChange={(id, approved) => {
-                  console.log(`Approval ${id} ${approved ? 'approved' : 'rejected'}`)
-                }}
-              />
-              <LogsPane
-                logs={logs}
-                runStatus={runStatus}
-                onClearLogs={() => setLogs([])}
-              />
+              <div className="right-pane-tabs">
+                <button
+                  className={rightPaneTab === 'logs' ? 'tab-active' : ''}
+                  onClick={() => setRightPaneTab('logs')}
+                >
+                  📋 Logs
+                </button>
+                <button
+                  className={rightPaneTab === 'approvals' ? 'tab-active' : ''}
+                  onClick={() => setRightPaneTab('approvals')}
+                >
+                  ✅ Approvals
+                </button>
+                <button
+                  className={rightPaneTab === 'deployment' ? 'tab-active' : ''}
+                  onClick={() => setRightPaneTab('deployment')}
+                >
+                  🚀 Deploy
+                </button>
+                <button
+                  className={rightPaneTab === 'reports' ? 'tab-active' : ''}
+                  onClick={() => setRightPaneTab('reports')}
+                >
+                  📊 Reports
+                </button>
+              </div>
+              <div className="right-pane-content">
+                {rightPaneTab === 'logs' && (
+                  <LogsPane
+                    logs={logs}
+                    runStatus={runStatus}
+                    onClearLogs={() => setLogs([])}
+                  />
+                )}
+                {rightPaneTab === 'approvals' && (
+                  <ApprovalsPanel 
+                    runId={currentRun?.id} 
+                    onApprovalChange={(id, approved) => {
+                      console.log(`Approval ${id} ${approved ? 'approved' : 'rejected'}`)
+                    }}
+                  />
+                )}
+                {rightPaneTab === 'deployment' && (
+                  <DeploymentPanel
+                    runId={currentRun?.id}
+                    workspacePath={workspacePath}
+                  />
+                )}
+                {rightPaneTab === 'reports' && (
+                  <RunReportsPanel
+                    runId={currentRun?.id}
+                  />
+                )}
+              </div>
             </div>
           </Panel>
         </PanelGroup>

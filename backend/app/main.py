@@ -10,6 +10,8 @@ from app.api import chat_router, conversations_router, runs_router, files_router
 from app.api.approvals import router as approvals_router
 from app.api.ci import router as ci_router
 from app.api.preview import router as preview_router
+from app.api.phase5_deployment import router as phase5_deployment_router
+from app.api.phase5_reports import router as phase5_reports_router
 from app.agent.workspace import WorkspaceManager
 
 # Setup logging
@@ -64,6 +66,10 @@ app.include_router(files_router)
 app.include_router(approvals_router)
 app.include_router(ci_router)
 app.include_router(preview_router)
+
+# Phase 5 routers
+app.include_router(phase5_deployment_router)
+app.include_router(phase5_reports_router)
 
 
 @app.get("/")

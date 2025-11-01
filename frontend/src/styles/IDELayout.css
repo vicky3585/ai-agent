@@ -70,14 +70,52 @@
   overflow: auto;
 }
 
-/* Right pane container for approvals + logs */
+/* Right pane container with tabs - Phase 5 */
 .right-pane-container {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 12px;
-  overflow-y: auto;
+  overflow: hidden;
+}
+
+.right-pane-tabs {
+  display: flex;
+  background: #252525;
+  border-bottom: 1px solid #333;
+  padding: 0;
   gap: 0;
+}
+
+.right-pane-tabs button {
+  flex: 1;
+  padding: 10px 12px;
+  background: transparent;
+  color: #aaa;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.right-pane-tabs button:hover {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+.right-pane-tabs button.tab-active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+  background: #1e1e1e;
+  font-weight: 600;
+}
+
+.right-pane-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Scrollbar styling */
