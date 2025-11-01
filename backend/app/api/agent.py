@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 class AIAgent:
-    """AI Agent with OpenAI integration and tool calling"""
+    """Flying Venture System Agent with OpenAI integration and tool calling"""
     
     def __init__(self):
         """Initialize AI agent"""
@@ -25,7 +25,7 @@ class AIAgent:
         self.temperature = settings.OPENAI_TEMPERATURE
         self.max_tokens = settings.OPENAI_MAX_TOKENS
         
-        logger.info(f"AI Agent initialized with model: {self.model}")
+        logger.info(f"Flying Venture System Agent initialized with model: {self.model}")
     
     def _messages_to_openai_format(self, messages: List[Message]) -> List[Dict[str, Any]]:
         """

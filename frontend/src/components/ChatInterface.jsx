@@ -105,7 +105,7 @@ function ChatInterface({ conversation, onUpdateTitle }) {
       <div className="chat-interface">
         <div className="empty-state">
           <Bot size={64} />
-          <h2>Welcome to AI Agent Framework</h2>
+          <h2>Welcome to Flying Venture System</h2>
           <p>Start a new conversation to begin</p>
         </div>
       </div>
@@ -123,7 +123,7 @@ function ChatInterface({ conversation, onUpdateTitle }) {
           <div className="empty-state">
             <Bot size={48} />
             <h3>Start a conversation</h3>
-            <p>I'm an AI agent with access to tools. I can help you with file operations, run Python code, and search the web.</p>
+            <p>I'm a Flying Venture System agent with access to tools. I can help you with file operations, run Python code, and search the web.</p>
           </div>
         ) : (
           <>

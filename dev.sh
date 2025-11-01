@@ -3,7 +3,7 @@
 
 # Development startup script
 
-echo "🔧 Starting AI Agent Framework in Development Mode..."
+echo "🔧 Starting Flying Venture System in Development Mode..."
 
 # Check for .env
 if [ ! -f backend/.env ]; then

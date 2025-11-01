@@ -19,7 +19,7 @@ db = Database()
 agent = None  # Will be initialized on first use
 
 def get_agent() -> AIAgent:
-    """Get or create AI agent instance"""
+    """Get or create Flying Venture System agent instance"""
     global agent
     if agent is None:
         agent = AIAgent()

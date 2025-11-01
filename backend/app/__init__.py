@@ -1,3 +1,3 @@
 
-"""AI Agent Framework Backend"""
+"""Flying Venture System Backend"""
 __version__ = "1.0.0"

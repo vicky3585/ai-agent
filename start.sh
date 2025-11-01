@@ -1,9 +1,9 @@
 
 #!/bin/bash
 
-# AI Agent Framework Startup Script
+# Flying Venture System Startup Script
 
-echo "🚀 Starting AI Agent Framework..."
+echo "🚀 Starting Flying Venture System..."
 
 # Check if .env file exists
 if [ ! -f .env ]; then
@@ -25,7 +25,7 @@ echo "📦 Building and starting Docker containers..."
 docker-compose up -d
 
 echo ""
-echo "✅ AI Agent Framework is starting!"
+echo "✅ Flying Venture System is starting!"
 echo ""
 echo "🌐 Frontend: http://localhost"
 echo "🔧 Backend API: http://localhost:8000"

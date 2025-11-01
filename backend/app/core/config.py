@@ -8,9 +8,9 @@ class Settings(BaseSettings):
     """Application settings"""
     
     # API Settings
-    API_TITLE: str = "AI Agent Framework"
+    API_TITLE: str = "Flying Venture System"
     API_VERSION: str = "1.0.0"
-    API_DESCRIPTION: str = "A complete AI agent framework with tool calling capabilities"
+    API_DESCRIPTION: str = "Flying Venture System - A complete AI agent framework with tool calling capabilities"
     
     # Server Settings
     HOST: str = "0.0.0.0"

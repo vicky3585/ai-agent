@@ -6,7 +6,7 @@ function Sidebar({ conversations, currentConversation, onSelectConversation, onN
   return (
     <div className="sidebar">
       <div className="sidebar-header">
-        <h1>AI Agent</h1>
+        <h1>Flying Venture System</h1>
         <button className="new-chat-btn" onClick={onNewConversation}>
           <Plus size={20} />
           New Chat
@@ -36,7 +36,7 @@ function Sidebar({ conversations, currentConversation, onSelectConversation, onN
       </div>
 
       <div className="sidebar-footer">
-        <p>AI Agent Framework v1.0</p>
+        <p>Flying Venture System v1.0</p>
       </div>
     </div>
   )

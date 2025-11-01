@@ -1,4 +1,4 @@
-# AI Agent Framework
+# Flying Venture System
 
 A complete, production-ready AI agent framework with a modern chat interface, tool calling capabilities, and easy extensibility. Built with FastAPI (backend) and React (frontend).
 
