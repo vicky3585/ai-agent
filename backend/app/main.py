@@ -2,20 +2,46 @@
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
 
 from app.core.config import settings
 from app.core.logger import setup_logging
-from app.api import chat_router, conversations_router
+from app.api import chat_router, conversations_router, runs_router, files_router
+from app.agent.workspace import WorkspaceManager
 
 # Setup logging
 setup_logging(settings.LOG_LEVEL)
 logger = logging.getLogger(__name__)
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Lifespan event handler for startup and shutdown"""
+    # Startup
+    logger.info("🚀 Starting FVS-Agent...")
+    
+    # Initialize workspace
+    workspace_manager = WorkspaceManager()
+    logger.info(f"✅ Workspace initialized at: {workspace_manager.base_workspace_dir}")
+    
+    # Check OpenAI API key
+    if settings.OPENAI_API_KEY:
+        logger.info("✅ OpenAI API key configured")
+    else:
+        logger.warning("⚠️ OpenAI API key not configured - agent will not work!")
+    
+    yield
+    
+    # Shutdown
+    logger.info("👋 Shutting down FVS-Agent...")
+
+
 # Create FastAPI app
 app = FastAPI(
     title=settings.API_TITLE,
     version=settings.API_VERSION,
-    description=settings.API_DESCRIPTION
+    description=settings.API_DESCRIPTION,
+    lifespan=lifespan
 )
 
 # Configure CORS
@@ -30,6 +56,8 @@ app.add_middleware(
 # Include routers
 app.include_router(chat_router)
 app.include_router(conversations_router)
+app.include_router(runs_router)
+app.include_router(files_router)
 
 
 @app.get("/")

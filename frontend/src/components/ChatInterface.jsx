@@ -1,24 +1,60 @@
 
+
 import { useState, useEffect, useRef } from 'react'
 import { Send, Bot, User, Loader, Wrench } from 'lucide-react'
 import { chatAPI, conversationsAPI } from '../services/api'
 import '../styles/ChatInterface.css'
 
-function ChatInterface({ conversation, onUpdateTitle }) {
+function ChatInterface() {
+  const [conversations, setConversations] = useState([])
+  const [currentConversation, setCurrentConversation] = useState(null)
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [initialLoading, setInitialLoading] = useState(true)
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
-    if (conversation) {
+    loadConversations()
+  }, [])
+
+  useEffect(() => {
+    if (currentConversation) {
       loadMessages()
     }
-  }, [conversation])
+  }, [currentConversation])
 
   useEffect(() => {
     scrollToBottom()
   }, [messages])
+
+  const loadConversations = async () => {
+    try {
+      const data = await conversationsAPI.getAll()
+      setConversations(data)
+      
+      if (data.length === 0) {
+        await createNewConversation()
+      } else {
+        setCurrentConversation(data[0])
+      }
+    } catch (error) {
+      console.error('Failed to load conversations:', error)
+    } finally {
+      setInitialLoading(false)
+    }
+  }
+
+  const createNewConversation = async () => {
+    try {
+      const newConv = await conversationsAPI.create({ title: 'New Conversation' })
+      setConversations([newConv, ...conversations])
+      setCurrentConversation(newConv)
+      setMessages([])
+    } catch (error) {
+      console.error('Failed to create conversation:', error)
+    }
+  }
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -26,16 +62,27 @@ function ChatInterface({ conversation, onUpdateTitle }) {
 
   const loadMessages = async () => {
     try {
-      const data = await conversationsAPI.getById(conversation.id)
+      const data = await conversationsAPI.getById(currentConversation.id)
       setMessages(data.messages || [])
     } catch (error) {
       console.error('Failed to load messages:', error)
     }
   }
 
+  const updateConversationTitle = async (id, title) => {
+    try {
+      await conversationsAPI.update(id, { title })
+      setConversations(conversations.map(c => 
+        c.id === id ? { ...c, title } : c
+      ))
+    } catch (error) {
+      console.error('Failed to update conversation:', error)
+    }
+  }
+
   const handleSendMessage = async (e) => {
     e.preventDefault()
-    if (!input.trim() || loading) return
+    if (!input.trim() || loading || !currentConversation) return
 
     const userMessage = input.trim()
     setInput('')
@@ -50,12 +97,12 @@ function ChatInterface({ conversation, onUpdateTitle }) {
     setMessages([...messages, tempUserMsg])
 
     try {
-      const response = await chatAPI.sendMessage(conversation.id, userMessage)
+      const response = await chatAPI.sendMessage(currentConversation.id, userMessage)
       
       // If it's the first message, update conversation title
       if (messages.length === 0) {
         const title = userMessage.substring(0, 50) + (userMessage.length > 50 ? '...' : '')
-        onUpdateTitle(conversation.id, title)
+        updateConversationTitle(currentConversation.id, title)
       }
 
       // Reload messages to get the complete conversation
@@ -100,13 +147,30 @@ function ChatInterface({ conversation, onUpdateTitle }) {
     )
   }
 
-  if (!conversation) {
+  if (initialLoading) {
+    return (
+      <div className="chat-interface">
+        <div className="loading-container">
+          <Loader size={32} className="spinner" />
+          <p>Loading conversations...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!currentConversation) {
     return (
       <div className="chat-interface">
         <div className="empty-state">
           <Bot size={64} />
           <h2>Welcome to FVS-Agent</h2>
           <p>Start a new conversation to begin</p>
+          <button 
+            className="create-conversation-btn"
+            onClick={createNewConversation}
+          >
+            Create New Conversation
+          </button>
         </div>
       </div>
     )
@@ -115,7 +179,16 @@ function ChatInterface({ conversation, onUpdateTitle }) {
   return (
     <div className="chat-interface">
       <div className="chat-header">
-        <h2>{conversation.title}</h2>
+        <h2>{currentConversation.title}</h2>
+        <div className="conversation-actions">
+          <button 
+            className="new-conversation-btn"
+            onClick={createNewConversation}
+            title="New Conversation"
+          >
+            New Chat
+          </button>
+        </div>
       </div>
 
       <div className="messages-container">
@@ -160,3 +233,4 @@ function ChatInterface({ conversation, onUpdateTitle }) {
 }
 
 export default ChatInterface
+

@@ -1,0 +1,146 @@
+
+
+.control-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: #2d2d30;
+  border-bottom: 1px solid #333;
+  color: #cccccc;
+  font-size: 13px;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #464647;
+  border-radius: 4px;
+  background: #333333;
+  color: #cccccc;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toolbar-btn:hover:not(:disabled) {
+  background: #404040;
+  border-color: #555;
+}
+
+.toolbar-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Specific button styles */
+.start-btn {
+  background: #0e639c;
+  border-color: #1177bb;
+  color: white;
+}
+
+.start-btn:hover:not(:disabled) {
+  background: #1177bb;
+  border-color: #1a8cdd;
+}
+
+.stop-btn {
+  background: #a1260d;
+  border-color: #cc3300;
+  color: white;
+}
+
+.stop-btn:hover:not(:disabled) {
+  background: #cc3300;
+  border-color: #ff4422;
+}
+
+.approve-btn {
+  background: #107c10;
+  border-color: #16c60c;
+  color: white;
+}
+
+.approve-btn:hover:not(:disabled) {
+  background: #16c60c;
+  border-color: #22dd22;
+}
+
+.reject-btn {
+  background: #a80000;
+  border-color: #d13438;
+  color: white;
+}
+
+.reject-btn:hover:not(:disabled) {
+  background: #d13438;
+  border-color: #ff4444;
+}
+
+.settings-btn {
+  background: transparent;
+  border-color: #464647;
+}
+
+/* Status indicator */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-idle .status-dot {
+  background: #6b6b6b;
+  animation: none;
+}
+
+.status-running .status-dot {
+  background: #ffa500;
+}
+
+.status-completed .status-dot {
+  background: #16c60c;
+  animation: none;
+}
+
+.status-error .status-dot {
+  background: #ff4444;
+  animation: none;
+}
+
+.status-cancelled .status-dot {
+  background: #9b9b9b;
+  animation: none;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Approval section */
+.approval-section {
+  padding: 4px 8px;
+  background: rgba(255, 193, 7, 0.1);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+

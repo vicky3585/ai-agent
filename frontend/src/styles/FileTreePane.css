@@ -1,0 +1,152 @@
+
+
+.file-tree-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+/* File tree section */
+.file-tree-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.file-tree-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.file-node {
+  user-select: none;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin: 1px 8px;
+  transition: background-color 0.2s ease;
+}
+
+.file-item:hover {
+  background: #2d2d30;
+}
+
+.file-item.selected {
+  background: #0e639c;
+  color: white;
+}
+
+.file-icon {
+  flex-shrink: 0;
+  color: #6b6b6b;
+}
+
+.file-item.selected .file-icon {
+  color: white;
+}
+
+.file-name {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.file-size {
+  flex-shrink: 0;
+  color: #6b6b6b;
+  font-size: 11px;
+}
+
+.folder-children {
+  border-left: 1px solid #333;
+  margin-left: 16px;
+}
+
+/* Editor section */
+.editor-section {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.editor-content {
+  flex: 1;
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+.editor-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.editor-placeholder h3 {
+  margin: 16px 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.editor-placeholder p {
+  margin: 0;
+  font-size: 14px;
+  max-width: 300px;
+  line-height: 1.5;
+}
+
+/* Save button */
+.save-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #464647;
+  border-radius: 4px;
+  background: #0e639c;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-button:hover {
+  background: #1177bb;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #6b6b6b;
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 12px 0 0 0;
+  font-size: 14px;
+}
+
+/* Monaco editor overrides */
+.monaco-editor {
+  background: #1e1e1e !important;
+}
+
+.monaco-editor .margin {
+  background: #1e1e1e !important;
+}
+

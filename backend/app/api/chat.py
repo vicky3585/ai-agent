@@ -74,18 +74,26 @@ async def chat(request: ChatRequest):
         # Get AI response
         response = await agent.chat(messages)
         
-        # Check if AI wants to call tools
-        if response.get("tool_calls"):
+        # Loop to handle multiple rounds of tool calling
+        max_iterations = 10  # Prevent infinite loops
+        iteration = 0
+        all_tool_results = []
+        
+        while response.get("tool_calls") and iteration < max_iterations:
+            iteration += 1
+            logger.info(f"Tool calling iteration {iteration}")
+            
             # Save assistant message with tool calls
             assistant_message = db.add_message(
                 conversation_id=request.conversation_id,
                 role="assistant",
-                content=response["content"],
+                content=response["content"] or "",
                 tool_calls=response["tool_calls"]
             )
             
             # Execute tool calls
             tool_results = await agent.execute_tool_calls(response["tool_calls"])
+            all_tool_results.extend(tool_results)
             
             # Save tool results as messages
             for result in tool_results:
@@ -97,34 +105,22 @@ async def chat(request: ChatRequest):
                     name=result["name"]
                 )
             
-            # Get updated messages and request final response
+            # Get updated messages and request next response
             messages = db.get_conversation_messages(request.conversation_id)
-            final_response = await agent.chat(messages)
-            
-            # Save final response
-            final_message = db.add_message(
-                conversation_id=request.conversation_id,
-                role="assistant",
-                content=final_response["content"]
-            )
-            
-            return ChatResponse(
-                conversation_id=request.conversation_id,
-                message=final_message,
-                tool_results=tool_results
-            )
-        else:
-            # No tool calls, just save the response
-            assistant_message = db.add_message(
-                conversation_id=request.conversation_id,
-                role="assistant",
-                content=response["content"]
-            )
-            
-            return ChatResponse(
-                conversation_id=request.conversation_id,
-                message=assistant_message
-            )
+            response = await agent.chat(messages)
+        
+        # Save final response (without tool calls)
+        final_message = db.add_message(
+            conversation_id=request.conversation_id,
+            role="assistant",
+            content=response["content"] or ""
+        )
+        
+        return ChatResponse(
+            conversation_id=request.conversation_id,
+            message=final_message,
+            tool_results=all_tool_results if all_tool_results else None
+        )
         
     except HTTPException:
         raise

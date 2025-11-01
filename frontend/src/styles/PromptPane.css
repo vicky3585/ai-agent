@@ -1,0 +1,141 @@
+
+
+.prompt-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+.pane-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.prompt-form {
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cccccc;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-group textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid #464647;
+  border-radius: 4px;
+  background: #2d2d30;
+  color: #e1e1e1;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0078d4;
+}
+
+.form-group textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-group textarea::placeholder {
+  color: #6b6b6b;
+}
+
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #0e639c;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.start-button:hover:not(:disabled) {
+  background: #1177bb;
+}
+
+.start-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Current plan section */
+.current-plan {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #252526;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.current-plan h3 {
+  margin: 0 0 12px 0;
+  color: #0078d4;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.plan-content p {
+  margin: 0 0 12px 0;
+  color: #e1e1e1;
+  line-height: 1.6;
+}
+
+.plan-metadata {
+  color: #9b9b9b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Usage tips section */
+.usage-tips {
+  padding: 16px;
+  background: rgba(0, 120, 212, 0.05);
+  border: 1px solid rgba(0, 120, 212, 0.2);
+  border-radius: 6px;
+}
+
+.usage-tips h4 {
+  margin: 0 0 12px 0;
+  color: #0078d4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.usage-tips ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #cccccc;
+}
+
+.usage-tips li {
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
