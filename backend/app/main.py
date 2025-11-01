@@ -36,7 +36,7 @@ app.include_router(conversations_router)
 async def root():
     """Root endpoint"""
     return {
-        "message": "Flying Venture System API",
+        "message": "FVS-Agent API",
         "version": settings.API_VERSION,
         "docs": "/docs"
     }

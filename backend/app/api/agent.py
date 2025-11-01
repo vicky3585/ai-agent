@@ -12,10 +12,10 @@ logger = logging.getLogger(__name__)
 
 
 class AIAgent:
-    """Flying Venture System Agent with OpenAI integration and tool calling"""
+    """FVS-Agent - Flying Venture System's autonomous AI coding assistant"""
     
     def __init__(self):
-        """Initialize AI agent"""
+        """Initialize FVS-Agent"""
         if not settings.OPENAI_API_KEY:
             raise ValueError("OPENAI_API_KEY is not set")
         
@@ -25,7 +25,7 @@ class AIAgent:
         self.temperature = settings.OPENAI_TEMPERATURE
         self.max_tokens = settings.OPENAI_MAX_TOKENS
         
-        logger.info(f"Flying Venture System Agent initialized with model: {self.model}")
+        logger.info(f"FVS-Agent initialized with model: {self.model}")
     
     def _messages_to_openai_format(self, messages: List[Message]) -> List[Dict[str, Any]]:
         """

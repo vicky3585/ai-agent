@@ -1,14 +1,15 @@
-# Flying Venture System
+# FVS-Agent
+## Flying Venture System
 
-A complete, production-ready AI agent framework with a modern chat interface, tool calling capabilities, and easy extensibility. Built with FastAPI (backend) and React (frontend).
+A complete, production-ready autonomous AI coding assistant with a modern chat interface, tool calling capabilities, and easy extensibility. Built with FastAPI (backend) and React (frontend).
 
 ## 🌟 Features
 
 ### Core Capabilities
-- **🤖 Intelligent Chat Interface**: Clean, modern UI similar to ChatGPT/DeepAgent
+- **🤖 Intelligent Chat Interface**: Clean, modern UI for FVS-Agent similar to ChatGPT/DeepAgent
 - **🔧 Tool Calling System**: Extensible plugin architecture for adding custom tools
 - **💾 Conversation Management**: SQLite database for persistent chat history
-- **⚡ Real-time Responses**: Fast and responsive chat experience
+- **⚡ Real-time Responses**: Fast and responsive autonomous coding assistance
 
 ### Built-in Tools
 1. **File System Operations**: Read, write, list, and manage files in a sandboxed environment
@@ -109,7 +110,7 @@ docker-compose logs -f
 docker-compose down
 ```
 
-The application will be available at:
+FVS-Agent will be available at:
 - **Frontend**: http://localhost
 - **Backend API**: http://localhost:8000
 - **API Documentation**: http://localhost:8000/docs
@@ -432,4 +433,4 @@ For issues and questions:
 
 **Happy Building! 🚀**
 
-Start chatting with your AI agent and extend it with your own custom tools!
+Start chatting with FVS-Agent and extend it with your own custom tools!
